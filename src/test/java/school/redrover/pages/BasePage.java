@@ -2,6 +2,8 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.annotations.Test;
 
 
@@ -11,10 +13,12 @@ public class BasePage extends BaseModel {
 
     public BasePage(WebDriver driver) {
         super(driver);
+
+        PageFactory.initElements(getDriver(), this);
     }
 
     public HomePage goToHomePage() {
-        getDriver().findElement(jenkinsLogo).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(jenkinsLogo)).click();
 
         return new HomePage(getDriver());
     }

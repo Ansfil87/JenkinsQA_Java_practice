@@ -25,14 +25,14 @@ public class HomePage extends BasePage {
     }
 
     public List<String> getItemNames() {
-        return getDriver().findElements(item)
+        return getWait5().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(item))
                 .stream()
                 .map(WebElement::getText)
                 .toList();
     }
 
     public String getFirstProjectName() {
-        return getDriver().findElement(item).getText();
+        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(item)).getText();
     }
 
     public FolderStatusPage clickFolder(String name) {

@@ -15,7 +15,7 @@ public class RenamePage extends BasePage{
     }
 
 public RenamePage clearAndSendName(String rename) {
-        WebElement field = getDriver().findElement(renameField);
+        WebElement field = getWait5().until(ExpectedConditions.elementToBeClickable(renameField));
         field.clear();
         field.sendKeys(rename);
 
@@ -23,7 +23,7 @@ public RenamePage clearAndSendName(String rename) {
 }
 
 public FolderStatusPage clickButtonRename() {
-    getDriver().findElement(renameButton).click();
+    getWait5().until(ExpectedConditions.elementToBeClickable(renameButton)).click();
     getWait5().until(ExpectedConditions.not(ExpectedConditions.urlContains("confirm-rename")));
 
     return new FolderStatusPage(getDriver());

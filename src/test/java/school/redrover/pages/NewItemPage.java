@@ -14,13 +14,13 @@ public class NewItemPage extends BasePage {
     }
 
     public NewItemPage sendName(String itemName) {
-        getDriver().findElement(nameField).sendKeys(itemName);
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(nameField)).sendKeys(itemName);
 
         return this;
     }
 
     public NewItemPage selectFolder() {
-        getDriver().findElement(folderType).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(folderType)).click();
 
         return this;
     }

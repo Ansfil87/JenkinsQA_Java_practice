@@ -25,13 +25,13 @@ public class FolderConfigurationPage extends BasePage {
     }
 
     public FolderConfigurationPage sendDisplayName(String displayName) {
-        getDriver().findElement(displayField).sendKeys(displayName);
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(displayField)).sendKeys(displayName);
 
         return this;
     }
 
     public FolderConfigurationPage sendDescription(String description) {
-        WebElement field = getDriver().findElement(descriptionField);
+        WebElement field = getWait5().until(ExpectedConditions.visibilityOfElementLocated(descriptionField));
         field.clear();
         field.sendKeys(description);
 
@@ -39,7 +39,7 @@ public class FolderConfigurationPage extends BasePage {
     }
 
     public FolderConfigurationPage clickApply() {
-        getDriver().findElement(applyButton).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(applyButton)).click();
 
         return this;
     }

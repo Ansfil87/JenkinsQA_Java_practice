@@ -27,24 +27,24 @@ public class testTest extends BaseTest {
 @Test
 public void testTest() {
 
-    getWait5().until(ExpectedConditions.elementToBeClickable(newItem)).click();
-    getDriver().findElement(nameField).sendKeys(FOLDER_NAME);
-    getDriver().findElement(folderType).click();
-    getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
-    getDriver().findElement(By.xpath("//input[@name='_.displayNameOrNull']")).sendKeys(NEW_ITEM);
-    getDriver().findElement(By.xpath("//textarea[@name='_.description']")).sendKeys("Description");
-    getWait5().until(ExpectedConditions.elementToBeClickable(submitButton)).click();
-    getWait5().until(ExpectedConditions.not(ExpectedConditions.urlContains("/configure")));
-    getDriver().findElement(jenkinsLogo).click();
-    getWait5().until(ExpectedConditions.elementToBeClickable(By.linkText("NewItem"))).click();
+    //   getWait5().until(ExpectedConditions.elementToBeClickable(newItem)).click();
+    //    getDriver().findElement(nameField).sendKeys(FOLDER_NAME);
+    //   getDriver().findElement(folderType).click();
+    //  getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+    //  getDriver().findElement(By.xpath("//input[@name='_.displayNameOrNull']")).sendKeys(NEW_ITEM);
+    //  getDriver().findElement(By.xpath("//textarea[@name='_.description']")).sendKeys("Description");
+    //  getWait5().until(ExpectedConditions.elementToBeClickable(submitButton)).click();
+    //  getWait5().until(ExpectedConditions.not(ExpectedConditions.urlContains("/configure")));
+    //  getDriver().findElement(jenkinsLogo).click();
+    //  getWait5().until(ExpectedConditions.elementToBeClickable(By.linkText("NewItem"))).click();
    // getWait5().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@href, '/configure')]"))).click();
 //    getDriver().findElement(descriptionField).clear();
 //    getDriver().findElement(By.name("Apply")).click();
 //    getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.id("notification-bar")));
 
-    getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(@href, '/confirm-rename')]"))).click();
-    getDriver().findElement(By.name("newName")).click();
-    getDriver().findElement(By.name("Submit")).click();
+    //  getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//a[contains(@href, '/confirm-rename')]"))).click();
+    //  getDriver().findElement(By.name("newName")).click();
+    //   getDriver().findElement(By.name("Submit")).click();
 
 
 

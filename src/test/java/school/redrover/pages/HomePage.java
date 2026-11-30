@@ -1,6 +1,7 @@
 package school.redrover.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -36,7 +37,11 @@ public class HomePage extends BasePage {
     }
 
     public FolderStatusPage clickFolder(String name) {
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.linkText(name))).click();
+        WebElement folder = getWait5().until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//a[contains(@class,'jenkins-table__link')]/span[text()='" + name + "']")));
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", folder);
+
+        getWait5().until(ExpectedConditions.urlContains("/job/"));
 
         return new FolderStatusPage(getDriver());
     }

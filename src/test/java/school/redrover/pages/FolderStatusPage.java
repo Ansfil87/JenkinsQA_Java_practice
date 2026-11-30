@@ -6,9 +6,13 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.List;
+
 public class FolderStatusPage extends BasePage{
 
     private final By configureButton = By.xpath("//a[contains(@href, '/configure')]");
+    private final By item = By.cssSelector(".jenkins-table__link > span:first-child");
+    private final By clickNewItem = By.xpath("//a[contains(@href, '/newJob')]");
 
     //private final By renameButton = By.xpath("//a[contains(@href, '/confirm-rename')]");
     @FindBy(xpath = "//a[contains(@href, '/confirm-rename')]")
@@ -36,5 +40,17 @@ public class FolderStatusPage extends BasePage{
         getWait5().until(ExpectedConditions.elementToBeClickable(renameButton)).click();
 
         return new RenamePage(getDriver());
+    }
+
+    public NewItemPage clickNewItem() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(clickNewItem)).click();
+
+        return new NewItemPage(getDriver());
+    }
+    public List<String> getItemNames() {
+        return getWait5().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(item))
+                .stream()
+                .map(WebElement::getText)
+                .toList();
     }
 }

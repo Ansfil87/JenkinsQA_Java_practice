@@ -7,10 +7,13 @@ import school.redrover.pages.FolderConfigurationPage;
 import school.redrover.pages.FolderStatusPage;
 import school.redrover.pages.HomePage;
 
+import java.util.List;
 
 public class FolderTest extends BaseTest {
 
     private static final String FOLDER_NAME = "My Folder";
+    private static final String PARENT_FOLDER_NAME = "Parent";
+    private static final String CHILD_FOLDER_NAME = "Child";
     private static final String DISPLAY_NAME = "My new folder";
     private static final String DESCRIPTION = "My new folder description";
     private static final String NEW_DESCRIPTION = "New description";
@@ -78,5 +81,31 @@ public class FolderTest extends BaseTest {
                 .getErrorMessage();
 
         Assert.assertEquals(errorMessage, "The new name is the same as the current name.");
+    }
+
+    @Test
+    public void testParentFolder() {
+        List<String> itemsInParent = new HomePage(getDriver())
+                .clickNewItem()
+                .sendName(PARENT_FOLDER_NAME)
+                .selectFolder()
+                .clickOk(new FolderConfigurationPage(getDriver()))
+                .clickSave()
+                .clickNewItem()
+                .sendName(CHILD_FOLDER_NAME)
+                .selectFolder()
+                .clickOk(new FolderConfigurationPage(getDriver()))
+                .clickSave()
+                .goToHomePage()
+                .clickFolder(PARENT_FOLDER_NAME)
+                .getItemNames();
+
+        List<String> itemsOnHome = new FolderStatusPage(getDriver())
+                .goToHomePage()
+                .getItemNames();
+
+        Assert.assertTrue(itemsInParent.contains(CHILD_FOLDER_NAME));
+        Assert.assertFalse(itemsOnHome.contains(CHILD_FOLDER_NAME));
+
     }
 }

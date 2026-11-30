@@ -19,6 +19,7 @@ public class BasePage extends BaseModel {
 
     public HomePage goToHomePage() {
         getWait5().until(ExpectedConditions.elementToBeClickable(jenkinsLogo)).click();
+        getWait5().until(ExpectedConditions.not(ExpectedConditions.urlContains("/job/")));
 
         return new HomePage(getDriver());
     }

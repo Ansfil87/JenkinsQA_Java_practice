@@ -68,4 +68,15 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(renameFolder.getHeading(), RENAMED_FOLDER_NAME);
     }
 
+
+    @Test(dependsOnMethods = "testRenameFolder")
+    public void testRenameToSameName() {
+        String errorMessage = new HomePage(getDriver())
+                .clickFolder(RENAMED_FOLDER_NAME)
+                .clickRename()
+                .clearAndSendName(RENAMED_FOLDER_NAME)
+                .getErrorMessage();
+
+        Assert.assertEquals(errorMessage, "The new name is the same as the current name.");
+    }
 }

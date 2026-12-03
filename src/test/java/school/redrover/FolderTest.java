@@ -72,7 +72,7 @@ public class FolderTest extends BaseTest {
     }
 
 
-    @Test(dependsOnMethods = "testRenameFolder")
+    @Test(dependsOnMethods = {"testCreate", "testRenameFolder"})
     public void testRenameToSameName() {
         String errorMessage = new HomePage(getDriver())
                 .clickFolder(RENAMED_FOLDER_NAME)
@@ -106,6 +106,17 @@ public class FolderTest extends BaseTest {
 
         Assert.assertTrue(itemsInParent.contains(CHILD_FOLDER_NAME));
         Assert.assertFalse(itemsOnHome.contains(CHILD_FOLDER_NAME));
+    }
+
+    @Test(dependsOnMethods = {"testCreate", "testRenameFolder", "testRenameToSameName"})
+    public void testDelete() {
+        HomePage pageTitle = new HomePage(getDriver())
+                .clickFolder(RENAMED_FOLDER_NAME)
+                .clickDelete()
+                .confirmDelete();
+
+        Assert.assertEquals(pageTitle.getPageTitle(), "Welcome to Jenkins!");
 
     }
+
 }

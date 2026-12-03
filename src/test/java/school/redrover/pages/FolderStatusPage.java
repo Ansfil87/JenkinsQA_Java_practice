@@ -13,6 +13,8 @@ public class FolderStatusPage extends BasePage{
     private final By configureButton = By.xpath("//a[contains(@href, '/configure')]");
     private final By item = By.cssSelector(".jenkins-table__link > span:first-child");
     private final By clickNewItem = By.xpath("//a[contains(@href, '/newJob')]");
+    private final By deleteButton = By.xpath("//a[contains(@data-title, 'Delete Folder')]");
+    private final By deleteConfirmation = By.xpath("//button[contains(@data-id, 'ok')]");
 
     //private final By renameButton = By.xpath("//a[contains(@href, '/confirm-rename')]");
     @FindBy(xpath = "//a[contains(@href, '/confirm-rename')]")
@@ -42,6 +44,12 @@ public class FolderStatusPage extends BasePage{
         return new RenamePage(getDriver());
     }
 
+    public FolderStatusPage clickDelete() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(deleteButton)).click();
+
+        return this;
+    }
+
     public NewItemPage clickNewItem() {
         getWait5().until(ExpectedConditions.elementToBeClickable(clickNewItem)).click();
 
@@ -52,5 +60,12 @@ public class FolderStatusPage extends BasePage{
                 .stream()
                 .map(WebElement::getText)
                 .toList();
+    }
+
+    public HomePage confirmDelete() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(deleteConfirmation)).click();
+        getWait5().until(ExpectedConditions.not(ExpectedConditions.urlContains("/job/")));
+
+        return new HomePage(getDriver());
     }
 }

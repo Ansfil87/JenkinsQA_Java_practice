@@ -45,4 +45,8 @@ public class HomePage extends BasePage {
 
         return new FolderStatusPage(getDriver());
     }
+
+    public String getPageTitle() {
+        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.tagName("h1"))).getText();
+    }
 }

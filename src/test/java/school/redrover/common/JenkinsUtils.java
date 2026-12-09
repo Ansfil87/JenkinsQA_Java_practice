@@ -173,6 +173,30 @@ public final class JenkinsUtils {
         postHttp(url, body);
     }
 
+    private static void resetSecurity() {
+        String url = ProjectUtils.getUrl() + "manage/configureSecurity/configure";
+        String jsonPayload = """
+                {
+                  "slaveAgentPort": {
+                    "type": "fixed",
+                    "value": "50000"
+                  },
+                  "securityRealm": {
+                    "stapler-class": "hudson.security.HudsonPrivateSecurityRealm"
+                  },
+                  "authorizationStrategy": {
+                    "allowAnonymousRead": false,
+                    "stapler-class": "hudson.security.FullControlOnceLoggedInAuthorizationStrategy"
+                  }
+                }
+                """;
+        String encodedJson = URLEncoder.encode(jsonPayload, StandardCharsets.UTF_8);
+        String body = String.format("%s&json=%s&Submit=Submit&core:apply=true",
+                getCrumbAsString(),
+                encodedJson);
+        postHttp(url, body);
+    }
+
     private static void deleteJobs() {
         String mainPage = getPage("");
         deleteByLink("job/%s/doDelete",
@@ -251,43 +275,6 @@ public final class JenkinsUtils {
                         getCrumbAsString()));
     }
 
-    private static void resetSecurity() {
-        String url = ProjectUtils.getUrl() + "configureSecurity/configSubmit";
-
-        String jsonPayload = """
-        {
-          "disableRememberMe": false,
-          "useBrowserWorkspaceViewer": false,
-          "org.jenkinsci.plugins.gitclient.GitHooksConfiguration": {
-            "allowedOnController": false
-          },
-          "jenkins.security.TokenConfiguration": {
-            "tokenGenerationOnCreationEnabled": false
-          },
-          "org.jenkinsci.plugins.scriptsecurity.sandbox.groovy.SecureGroovyScript$DescriptorImpl": {
-            "sandboxConfig": {
-              "enabled": true
-            }
-          },
-          "remotingCLI": {
-            "enabled": false
-          },
-          "org.jenkinsci.plugins.gitclient.GitHostKeyVerificationConfiguration": {
-            "sshHostKeyVerificationStrategy": {
-              "stapler-class": "org.jenkinsci.plugins.gitclient.trilead.KnownHostsFileVerificationStrategy",
-              "$class": "org.jenkinsci.plugins.gitclient.trilead.KnownHostsFileVerificationStrategy"
-            }
-          }
-        }
-        """;
-
-        String encodedJson = URLEncoder.encode(jsonPayload, StandardCharsets.UTF_8);
-        String body = String.format("%s&json=%s&Submit=Submit&core:apply=true",
-                getCrumbAsString(), encodedJson);
-
-        postHttp(url, body);
-    }
-
     static void clearData() {
         JenkinsUtils.deleteViews();
         JenkinsUtils.deleteJobs();
@@ -317,8 +304,5 @@ public final class JenkinsUtils {
 
     public static void logout(WebDriver driver) {
         driver.get(ProjectUtils.getUrl() + "logout");
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.presenceOfElementLocated(By.name("j_username")));
     }
 }
-

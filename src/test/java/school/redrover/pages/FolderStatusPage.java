@@ -5,10 +5,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 import java.util.List;
 
-public class FolderStatusPage extends BasePage{
+public class FolderStatusPage extends BasePage {
 
     private final By configureButton = By.xpath("//a[contains(@href, '/configure')]");
     private final By item = By.cssSelector(".jenkins-table__link > span:first-child");

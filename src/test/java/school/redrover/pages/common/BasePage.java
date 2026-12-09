@@ -1,10 +1,10 @@
-package school.redrover.pages;
+package school.redrover.pages.common;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.testng.annotations.Test;
+import school.redrover.pages.HomePage;
 
 
 public class BasePage extends BaseModel {

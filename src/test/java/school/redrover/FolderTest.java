@@ -116,7 +116,6 @@ public class FolderTest extends BaseTest {
                 .confirmDelete();
 
         Assert.assertEquals(pageTitle.getPageTitle(), "Welcome to Jenkins!");
-
     }
 
 }
